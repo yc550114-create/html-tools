@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>授業中ポータル</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Hiragino Sans', 'Meiryo', sans-serif;
+      background: #F0FDF4;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    header {
+      max-width: 900px;
+      margin: 0 auto 28px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .back-btn {
+      font-size: 0.78rem;
+      color: #059669;
+      text-decoration: none;
+      background: #D1FAE5;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-weight: 700;
+      transition: background 0.15s;
+      white-space: nowrap;
+    }
+    .back-btn:hover { background: #A7F3D0; }
+    header h1 { font-size: 1.4rem; font-weight: 900; color: #064E3B; }
+    header span { font-size: 0.8rem; color: #6EE7B7; margin-left: auto; }
+
+    /* アクセントバー */
+    .accent-bar {
+      max-width: 900px;
+      margin: 0 auto 28px;
+      height: 4px;
+      border-radius: 4px;
+      background: linear-gradient(90deg, #34D399, #10B981, #059669);
+    }
+
+    .container { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+
+    .category {}
+    .cat-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #6B7280;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .cat-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: #D1FAE5;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+      gap: 12px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 14px;
+      padding: 20px 12px 16px;
+      text-align: center;
+      text-decoration: none;
+      color: #1E1B4B;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      transition: transform 0.12s, box-shadow 0.15s;
+      border: 2px solid transparent;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 22px rgba(16,185,129,0.18);
+      border-color: #6EE7B7;
+    }
+    .card:active { transform: scale(0.96); }
+
+    .card-icon { font-size: 2.4rem; line-height: 1; }
+    .card-name { font-size: 0.83rem; font-weight: 700; line-height: 1.35; }
+    .card-desc { font-size: 0.70rem; color: #9CA3AF; line-height: 1.3; }
+
+    .badge {
+      font-size: 0.62rem;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-weight: 700;
+    }
+    .badge-green  { background: #D1FAE5; color: #065F46; }
+    .badge-teal   { background: #CCFBF1; color: #0F766E; }
+
+    /* おすすめバッジ */
+    .card-rec {
+      position: relative;
+    }
+    .rec-tag {
+      position: absolute;
+      top: -6px; right: -6px;
+      background: #F59E0B;
+      color: white;
+      font-size: 0.55rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 8px;
+      letter-spacing: 0.05em;
+    }
+
+    footer {
+      max-width: 900px;
+      margin: 20px auto 0;
+      font-size: 0.73rem;
+      color: #A7F3D0;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <a class="back-btn" href="index.html">← ハブに戻る</a>
+  <h1>🏫 授業中ポータル</h1>
+  <span id="dateStr"></span>
+</header>
+<div class="accent-bar"></div>
+
+<div class="container">
+
+  <!-- よく使う -->
+  <div class="category">
+    <div class="cat-label">
+      <span class="badge badge-green">よく使う</span> 授業の定番ツール
+    </div>
+    <div class="grid">
+
+      <a class="card" href="授業タイマー.html" target="_blank">
+        <div class="card-icon">⏱️</div>
+        <div class="card-name">授業タイマー</div>
+        <div class="card-desc">単体タイマー</div>
+      </a>
+
+      <a class="card" href="ランダム数字メーカー.html" target="_blank">
+        <div class="card-icon">🎲</div>
+        <div class="card-name">ランダム数字</div>
+        <div class="card-desc">発表番号などに</div>
+      </a>
+
+      <a class="card card-rec" href="宝箱クイズ.html" target="_blank">
+        <div class="rec-tag">人気</div>
+        <div class="card-icon">💎</div>
+        <div class="card-name">宝箱クイズ</div>
+        <div class="card-desc">Kahoot!風4択ゲーム</div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- 外部サービス -->
+  <div class="category">
+    <div class="cat-label">
+      <span class="badge badge-green">外部サービス</span> ブラウザで開く
+    </div>
+    <div class="grid">
+
+      <a class="card" href="https://p01.cloud.cho-textbook.jp/viewer/standard/viewer.html?contentId=urn_isbn_978-4-402-053598" target="_blank">
+        <div class="card-icon">📗</div>
+        <div class="card-name">デジタル教科書</div>
+        <div class="card-desc">Blue Sky 3</div>
+      </a>
+
+      <a class="card" href="https://gemini.google.com/app?utm_source=app_launcher&utm_medium=owned&utm_campaign=base_all" target="_blank">
+        <div class="card-icon">✨</div>
+        <div class="card-name">Gemini</div>
+        <div class="card-desc">Google AI</div>
+      </a>
+
+      <a class="card" href="https://create.kahoot.it/" target="_blank">
+        <div class="card-icon">🎮</div>
+        <div class="card-name">Kahoot!</div>
+        <div class="card-desc">クイズ作成・実施</div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- 英語練習 -->
+  <div class="category">
+    <div class="cat-label">
+      <span class="badge badge-teal">英語練習</span> Blue Sky 3
+    </div>
+    <div class="grid">
+
+      <a class="card" href="blusky3_unit1_vocab_1.html" target="_blank">
+        <div class="card-icon">📖</div>
+        <div class="card-name">単語練習①</div>
+        <div class="card-desc">Blue Sky 3 Unit1</div>
+      </a>
+
+      <a class="card" href="blusky3_unit1_vocab_2.html" target="_blank">
+        <div class="card-icon">📖</div>
+        <div class="card-name">単語練習②</div>
+        <div class="card-desc">Blue Sky 3 Unit1</div>
+      </a>
+
+      <a class="card" href="英語スピーキング練習.html" target="_blank">
+        <div class="card-icon">🎤</div>
+        <div class="card-name">スピーキング練習</div>
+        <div class="card-desc">音声認識・採点</div>
+      </a>
+
+    </div>
+  </div>
+
+</div>
+
+<footer>授業中ポータル &nbsp;|&nbsp; <span id="dateStr2"></span></footer>
+
+<script>
+  const d = new Date();
+  const days = ['日','月','火','水','木','金','土'];
+  const str = `${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日（${days[d.getDay()]}）`;
+  document.getElementById('dateStr').textContent = str;
+  document.getElementById('dateStr2').textContent = str;
+</script>
+</body>
+</html>
